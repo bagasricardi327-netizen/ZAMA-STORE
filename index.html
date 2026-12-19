@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<title>ZAMA STORE — Growtopia Marketplace</title>
+<style>
+:root{--bg:#090b12;--panel:#111521;--panel2:#171d2b;--line:#252d40;--text:#f4f6fb;--muted:#929bb0;--blue:#5b8cff;--cyan:#54d9e8;--green:#52d69a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#17274a 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1160px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:#090b12eF;backdrop-filter:blur(16px);border-bottom:1px solid #20283a}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:1.4px;font-size:20px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#528aff,#7b58e8);display:grid;place-items:center;box-shadow:0 6px 25px #527bff55}.logo span{font-size:20px;font-weight:900}.navlinks{display:flex;gap:24px;color:var(--muted)}.navlinks a{color:inherit;text-decoration:none}.navlinks a:hover{color:white}.cartbtn,.primary,.secondary{border:0;border-radius:12px;padding:11px 16px;font-weight:750}.cartbtn{background:#202a40;color:white;border:1px solid #33415e}.cartbtn b{background:var(--blue);padding:2px 7px;border-radius:8px;margin-left:5px}
+.hero{padding:68px 0 44px;display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #33476e;background:#17233b;color:#9ebeff;padding:7px 12px;border-radius:30px;font-size:12px;font-weight:800;letter-spacing:.8px}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}h1{font-size:clamp(38px,6vw,64px);line-height:1.04;letter-spacing:-2.5px;margin:18px 0}h1 em{font-style:normal;background:linear-gradient(90deg,#74a5ff,#7f6bff,#61d9e8);background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:550px;font-size:16px}.hero-actions{display:flex;gap:12px;margin-top:25px;flex-wrap:wrap}.primary{background:linear-gradient(120deg,#528aff,#6a65ed);color:white;box-shadow:0 8px 25px #526fff35}.secondary{background:#171e2c;color:#e5eaff;border:1px solid #2c3850}.hero-art{min-height:270px;border:1px solid #2b3956;border-radius:26px;background:linear-gradient(145deg,#182747,#111827 58%,#1b1734);display:grid;place-items:center;position:relative;overflow:hidden}.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #668cff30;border-radius:50%;width:260px;height:260px}.hero-art:after{width:190px;height:190px}.crystal{font-size:90px;filter:drop-shadow(0 0 30px #6b8cff88);z-index:1}.artlabel{position:absolute;bottom:18px;left:20px;color:#aab9d8;font-size:12px;letter-spacing:2px;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 46px}.stat{background:#101522;border:1px solid var(--line);border-radius:15px;padding:15px 18px}.stat strong{display:block;font-size:19px}.stat span{font-size:12px;color:var(--muted)}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:32px 0 17px}.sectionhead h2{margin:0;font-size:25px;letter-spacing:-.5px}.sectionhead p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.search{flex:1;min-width:190px;background:#111725;border:1px solid var(--line);color:white;border-radius:11px;padding:12px 14px;outline:none}.search:focus{border-color:#638fff}.filter{background:#111725;border:1px solid var(--line);color:#d9e1f5;border-radius:11px;padding:10px 13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.product{background:linear-gradient(160deg,#151c2b,#101521);border:1px solid #263047;border-radius:17px;padding:14px;transition:.2s;min-width:0}.product:hover{transform:translateY(-3px);border-color:#526fae}.prodimg{height:126px;border-radius:12px;background:radial-gradient(circle at 50% 40%,#334c7b,#1b2740 60%,#151c2b);display:grid;place-items:center;font-size:48px;position:relative}.tag{position:absolute;top:9px;left:9px;background:#243e36;color:#8ef0c0;border:1px solid #32624e;border-radius:7px;padding:3px 7px;font-size:10px;font-weight:800}.product h3{font-size:15px;margin:12px 0 2px}.desc{color:var(--muted);font-size:12px;min-height:18px}.price{font-size:16px;font-weight:850;margin:11px 0;color:#9bbaff}.price small{font-size:11px;color:var(--muted);font-weight:500}.add{width:100%;background:#202d48;border:1px solid #354b75;color:#dce7ff;border-radius:10px;padding:9px;font-weight:750}.add:hover{background:#2a3d62}
+.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted);border:1px dashed #33405a;border-radius:14px}
+.info{margin:46px 0;background:linear-gradient(110deg,#121d32,#17152c);border:1px solid #2c3b5b;border-radius:20px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.info h3{margin:0 0 7px}.info p{margin:0;color:var(--muted);font-size:13px}.infoitem{display:flex;gap:12px;align-items:flex-start}.infoicon{width:36px;height:36px;flex:none;border-radius:11px;background:#263b62;display:grid;place-items:center}
+footer{border-top:1px solid #20283a;padding:25px 0;color:#7f899e;font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.overlay{display:none;position:fixed;inset:0;background:#000a;z-index:10;justify-content:flex-end}.overlay.open{display:flex}.drawer{width:min(440px,100%);height:100%;background:#0f1420;border-left:1px solid #2a354b;padding:22px;overflow:auto}.drawhead{display:flex;justify-content:space-between;align-items:center}.drawhead h2{margin:0}.close{background:#202a3b;color:white;border:0;border-radius:9px;padding:8px 12px}.cartline{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #273047}.cartline small{color:var(--muted);display:block}.qty{display:flex;align-items:center;gap:8px}.qty button{background:#202a3b;color:white;border:0;border-radius:6px;width:25px;height:25px}.total{display:flex;justify-content:space-between;font-size:18px;font-weight:850;margin:20px 0}.checkout{display:grid;gap:10px}.checkout label{font-size:12px;color:#aab4c8}.checkout input,.checkout textarea,.checkout select{width:100%;margin-top:5px;background:#171f2e;border:1px solid #303c53;color:white;padding:11px;border-radius:9px}.checkout .primary{width:100%;margin-top:8px}.notice{font-size:11px;color:#aab4c8;background:#171e2c;border:1px solid #2b3850;padding:11px;border-radius:9px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1c2b42;border:1px solid #45618d;padding:11px 17px;border-radius:10px;display:none;z-index:20;box-shadow:0 8px 30px #0008}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;padding-top:45px}.hero-art{min-height:190px}.navlinks{display:none}}
+@media(max-width:520px){.wrap{padding:0 15px}.stats{gap:7px}.stat{padding:12px 9px}.stat strong{font-size:15px}.stat span{font-size:10px}.grid{gap:10px}.product{padding:10px}.prodimg{height:100px;font-size:39px}.info{grid-template-columns:1fr;padding:18px}.sectionhead h2{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand"><div class="logo"><span>Z</span></div>ZAMA STORE</div>
+  <nav class="navlinks"><a href="#home">Home</a><a href="#products">Produk</a><a href="#info">Informasi</a></nav>
+  <div style="display:flex;gap:8px"><button class="secondary" onclick="toggleAdmin()">Admin</button><button class="cartbtn" onclick="openCart()">Keranjang <b id="cartCount">0</b></button></div>
+</div></header>
+<main class="wrap" id="home">
+<section class="hero">
+ <div><div class="eyebrow"><span class="dot"></span> GROWtopia DIGITAL STORE</div>
+ <h1>Upgrade your<br><em>Growtopia life.</em></h1>
+ <p>Temukan item Growtopia favoritmu di satu tempat. Jelajahi katalog, masukkan produk ke keranjang, dan buat pesanan dengan mudah.</p>
+ <div class="hero-actions"><a class="primary" href="#products" style="text-decoration:none">Jelajahi Produk ↗</a><button class="secondary" onclick="openCart()">Lihat Keranjang</button></div>
+ </div>
+ <div class="hero-art"><div class="crystal">💎</div><div class="artlabel">ZAMA • DIGITAL GOODS</div></div>
+</section>
+<section class="stats">
+ <div class="stat"><strong>Growtopia</strong><span>Game marketplace</span></div>
+ <div class="stat"><strong>Simple</strong><span>Belanja lebih praktis</span></div>
+ <div class="stat"><strong>24/7</strong><span>Katalog selalu tersedia</span></div>
+</section>
+<section id="products">
+ <div class="sectionhead"><div><h2>Featured Items</h2><p>Pilih item yang ingin kamu pesan.</p></div></div>
+ <div class="tools"><input class="search" id="search" placeholder="Cari item Growtopia..." oninput="renderProducts()"><select class="filter" id="category" onchange="renderProducts()"><option value="all">Semua kategori</option><option value="Block">Block</option><option value="Decoration">Decoration</option><option value="Currency">Currency</option><option value="Other">Other</option></select></div>
+ <div class="grid" id="productGrid"></div>
+</section>
+<section class="info" id="info">
+ <div class="infoitem"><div class="infoicon">🛒</div><div><h3>Pesan dengan mudah</h3><p>Pilih produk, atur jumlah, lalu isi detail pesanan pada halaman checkout demo.</p></div></div>
+ <div class="infoitem"><div class="infoicon">🔒</div><div><h3>Perhatikan keamanan</h3><p>Jangan bagikan password atau kode keamanan akun Growtopia kepada siapa pun.</p></div></div>
+ <div class="infoitem"><div class="infoicon">📦</div><div><h3>Katalog fleksibel</h3><p>Contoh item dan harga di halaman ini dapat diganti dengan produk tokomu.</p></div></div>
+ <div class="infoitem"><div class="infoicon">💬</div><div><h3>Butuh bantuan?</h3><p>Tambahkan kontak resmi toko setelah kanal layanan pelanggan disiapkan.</p></div></div>
+</section>
+</main>
+
+<section id="adminPanel" class="info" style="display:none;grid-template-columns:1fr;margin-top:10px">
+ <div class="sectionhead" style="margin:0"><div><h2>Admin Dashboard</h2><p>Mode demo lokal — perubahan tersimpan di browser ini saja.</p></div><button class="secondary" onclick="toggleAdmin()">Tutup</button></div>
+ <div class="notice">PENTING: dashboard ini belum memiliki login aman atau database online. Jangan gunakan untuk menyimpan data pelanggan sungguhan.</div>
+ <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+  <div><label>Nama produk</label><input id="admName" class="search" placeholder="Contoh: Hedge"></div>
+  <div><label>Kategori</label><select id="admCat" class="filter" style="width:100%"><option>Block</option><option>Decoration</option><option>Currency</option><option>Other</option></select></div>
+  <div><label>Harga (WL)</label><input id="admPrice" class="search" type="number" min="1" placeholder="Harga"></div>
+  <div><label>Emoji ikon</label><input id="admIcon" class="search" maxlength="8" placeholder="💎"></div>
+ </div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="primary" onclick="saveProduct()">Simpan produk</button><button class="secondary" onclick="cancelEdit()">Batal edit</button></div>
+ <div><h3>Kelola produk</h3><div id="adminProducts"></div></div>
+ <div><h3>Pesanan demo</h3><div id="adminOrders" class="notice">Belum ada pesanan demo tersimpan.</div></div>
+</section>
+
+<footer><div class="wrap foot"><span>© 2026 ZAMA STORE. Growtopia fan-made store concept.</span><span>Not affiliated with Ubisoft or Growtopia.</span></div></footer>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><aside class="drawer">
+ <div class="drawhead"><h2>Keranjang belanja</h2><button class="close" onclick="closeCart()">Tutup ✕</button></div>
+ <div id="cartItems"></div><div class="total"><span>Total</span><span id="total">0 WL</span></div>
+ <form class="checkout" onsubmit="submitOrder(event)">
+  <div><label>Nama / nickname Growtopia</label><input id="buyer" required maxlength="40" placeholder="Masukkan nickname"></div>
+  <div><label>Kontak untuk konfirmasi (opsional)</label><input id="contact" maxlength="80" placeholder="Kontak yang aman untuk dihubungi"></div>
+  <div><label>Catatan pesanan (opsional)</label><textarea id="notes" rows="2" maxlength="250" placeholder="Catatan tambahan"></textarea></div>
+  <div class="notice">Ini masih demo: pesanan tidak dikirim ke server dan pembayaran belum diproses. Jangan masukkan password, OTP, atau data kartu.</div>
+  <button class="primary" type="submit">Buat ringkasan pesanan</button>
+ </form>
+ <div id="orderResult"></div>
+ <div id="paymentDemo" style="display:none;margin-top:16px;border:1px solid #3b5279;background:#131e31;border-radius:14px;padding:16px">
+  <strong>Midtrans Sandbox — Simulasi QRIS</strong>
+  <p style="color:#aab4c8;font-size:12px;margin:6px 0 12px">Ini hanya tampilan uji coba. QR dan status di bawah bukan instruksi pembayaran sungguhan.</p>
+  <div style="background:#fff;color:#101522;border-radius:12px;padding:16px;text-align:center;max-width:220px;margin:0 auto">
+   <div style="font-weight:900;font-size:20px;letter-spacing:2px">QRIS</div>
+   <div style="font-size:62px;line-height:1.4">▦</div>
+   <small>SIMULASI • BUKAN QR AKTIF</small>
+  </div>
+  <div id="paymentStatus" style="text-align:center;margin:12px 0;color:#f5ce77;font-weight:800">Menunggu simulasi pembayaran</div>
+  <button class="primary" style="width:100%" onclick="simulatePaid()">Simulasikan pembayaran berhasil</button>
+  <button class="secondary" style="width:100%;margin-top:8px" onclick="simulatePending()">Kembalikan ke status menunggu</button>
+ </div>
+</aside></div>
+<div class="toast" id="toast"></div>
+<script>
+const products=[
+ {id:1,name:"Dirt",category:"Block",desc:"Basic block • contoh produk",price:2,icon:"🟫",tag:"POPULAR"},
+ {id:2,name:"Lava",category:"Block",desc:"Decorative block • contoh",price:8,icon:"🌋",tag:""},
+ {id:3,name:"Hedge",category:"Decoration",desc:"Garden decoration • contoh",price:15,icon:"🌳",tag:"FEATURED"},
+ {id:4,name:"Display Block",category:"Decoration",desc:"Display item • contoh",price:12,icon:"🧱",tag:""},
+ {id:5,name:"World Lock",category:"Currency",desc:"In-game currency • contoh",price:1,icon:"🔒",tag:""},
+ {id:6,name:"Diamond Lock",category:"Currency",desc:"In-game currency • contoh",price:100,icon:"💎",tag:""},
+ {id:7,name:"Golden Item",category:"Other",desc:"Special item • contoh",price:25,icon:"✨",tag:""},
+ {id:8,name:"Mystery Box",category:"Other",desc:"Special item • contoh",price:20,icon:"🎁",tag:""}
+];
+let cart={};
+let editingId=null;
+let orders=JSON.parse(localStorage.getItem("zama_demo_orders")||"[]");
+try { const saved=JSON.parse(localStorage.getItem("zama_demo_products")||"null"); if(Array.isArray(saved)&&saved.length) products.splice(0,products.length,...saved); } catch(e) {}
+const fmt=n=>n.toLocaleString("id-ID")+" WL";
+function renderProducts(){
+ const q=document.getElementById("search").value.toLowerCase(),cat=document.getElementById("category").value;
+ const list=products.filter(p=>(cat==="all"||p.category===cat)&&(p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)));
+ document.getElementById("productGrid").innerHTML=list.length?list.map(p=>`<article class="product"><div class="prodimg">${p.tag?`<span class="tag">${p.tag}</span>`:""}${p.icon}</div><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price">${fmt(p.price)} <small>/ unit</small></div><button class="add" onclick="add(${p.id})">+ Tambah ke keranjang</button></article>`).join(""):'<div class="empty">Produk tidak ditemukan.</div>';
+}
+function add(id){cart[id]=(cart[id]||0)+1;updateCart();toast("Produk ditambahkan ke keranjang")}
+function updateCart(){
+ const count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById("cartCount").textContent=count;
+ const rows=Object.entries(cart).filter(([id,q])=>q>0).map(([id,q])=>{const p=products.find(x=>x.id==id);return `<div class="cartline"><div><strong>${p.name}</strong><small>${fmt(p.price)} × ${q}</small></div><div class="qty"><button onclick="change(${id},-1)">−</button>${q}<button onclick="change(${id},1)">+</button></div></div>`}).join("");
+ document.getElementById("cartItems").innerHTML=rows||'<div class="empty" style="margin-top:18px">Keranjang masih kosong.</div>';
+ const total=Object.entries(cart).reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0);document.getElementById("total").textContent=fmt(total);
+}
+function change(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];updateCart()}
+function openCart(){document.getElementById("overlay").classList.add("open")}
+function closeCart(){document.getElementById("overlay").classList.remove("open")}
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.style.display="block";setTimeout(()=>el.style.display="none",1800)}
+function submitOrder(e){
+ e.preventDefault();if(!Object.keys(cart).length){toast("Keranjang masih kosong");return}
+ const buyer=document.getElementById("buyer").value.trim();const contact=document.getElementById("contact").value.trim();const notes=document.getElementById("notes").value.trim();
+ const lines=Object.entries(cart).map(([id,q])=>{const p=products.find(x=>x.id==id);return `${p.name} x${q} — ${fmt(p.price*q)}`});
+ const total=Object.entries(cart).reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0);
+ const order={code:"ZAMA-"+Date.now().toString().slice(-6),buyer,contact,notes,items:lines,total,status:"Menunggu (demo)",created:new Date().toLocaleString("id-ID")};
+ orders.unshift(order); localStorage.setItem("zama_demo_orders",JSON.stringify(orders));
+ document.getElementById("orderResult").innerHTML=`<div class="notice" style="margin-top:15px"><strong>Invoice demo #ZAMA-${Date.now().toString().slice(-6)}</strong><br>Nama: ${escapeHtml(buyer)}<br>${lines.map(escapeHtml).join("<br>")}<br><strong>Total: ${fmt(total)}</strong><br>Kontak: ${escapeHtml(contact||"Belum diisi")}<br>Catatan: ${escapeHtml(notes||"-")}<br><br><b>Status: MENUNGGU PEMBAYARAN (DEMO)</b></div>`;
+ document.getElementById("paymentDemo").style.display="block";
+ document.getElementById("paymentStatus").textContent="Menunggu simulasi pembayaran";
+ document.getElementById("paymentStatus").style.color="#f5ce77";
+}
+function simulatePaid(){
+ document.getElementById("paymentStatus").textContent="✓ PEMBAYARAN BERHASIL (SIMULASI)";
+ document.getElementById("paymentStatus").style.color="#69e0a7";
+}
+function simulatePending(){
+ document.getElementById("paymentStatus").textContent="Menunggu simulasi pembayaran";
+ document.getElementById("paymentStatus").style.color="#f5ce77";
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function toggleAdmin(){
+ const panel=document.getElementById("adminPanel");
+ panel.style.display=panel.style.display==="none"?"grid":"none";
+ if(panel.style.display!=="none"){renderAdmin();panel.scrollIntoView({behavior:"smooth",block:"start"});}
+}
+function saveProduct(){
+ const name=document.getElementById("admName").value.trim();
+ const category=document.getElementById("admCat").value;
+ const price=Number(document.getElementById("admPrice").value);
+ const icon=document.getElementById("admIcon").value.trim()||"🎮";
+ if(!name||!Number.isFinite(price)||price<1){toast("Isi nama dan harga produk yang valid");return}
+ if(editingId!==null){const i=products.findIndex(p=>p.id===editingId);if(i>=0)products[i]={...products[i],name,category,price,icon,desc:"Produk Growtopia"};}
+ else products.push({id:Math.max(0,...products.map(p=>p.id))+1,name,category,price,icon,tag:""});
+ localStorage.setItem("zama_demo_products",JSON.stringify(products));
+ cancelEdit();renderProducts();renderAdmin();toast("Produk disimpan di browser ini");
+}
+function editProduct(id){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ editingId=id;document.getElementById("admName").value=p.name;document.getElementById("admCat").value=p.category;document.getElementById("admPrice").value=p.price;document.getElementById("admIcon").value=p.icon;
+ document.getElementById("admName").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function deleteProduct(id){
+ if(!confirm("Hapus produk ini dari katalog demo?"))return;
+ products.splice(products.findIndex(p=>p.id===id),1);delete cart[id];
+ localStorage.setItem("zama_demo_products",JSON.stringify(products));renderProducts();updateCart();renderAdmin();
+}
+function cancelEdit(){editingId=null;["admName","admPrice","admIcon"].forEach(id=>document.getElementById(id).value="");}
+function renderAdmin(){
+ document.getElementById("adminProducts").innerHTML=products.map(p=>`<div class="cartline"><div><strong>${escapeHtml(p.name)}</strong><small>${escapeHtml(p.category)} • ${fmt(p.price)}</small></div><div style="display:flex;gap:6px"><button class="secondary" onclick="editProduct(${p.id})">Edit</button><button class="close" onclick="deleteProduct(${p.id})">Hapus</button></div></div>`).join("")||"Belum ada produk.";
+ document.getElementById("adminOrders").innerHTML=orders.length?orders.map(o=>`<div class="cartline"><div><strong>${escapeHtml(o.code)} — ${escapeHtml(o.buyer)}</strong><small>${escapeHtml(o.created)} • ${o.items.map(escapeHtml).join(" | ")}</small><small>Total ${fmt(o.total)} • ${escapeHtml(o.status)}</small></div></div>`).join(""):"Belum ada pesanan demo tersimpan.";
+}
+renderProducts();updateCart();
+</script>
+</body></html>
